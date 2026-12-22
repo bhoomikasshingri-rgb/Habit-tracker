@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f3ee">
+<title>BLOOM — your little growth space</title>
+<style>
+:root{--bg:#f8f3ee;--paper:#fffdfa;--ink:#34332f;--muted:#8b8880;--line:#eee7df;--pink:#f4cbd2;--rose:#bd7183;--lav:#ddd5f3;--green:#d9e8d5;--sage:#789477;--yellow:#f4e7b9;--peach:#f6d9c8;--shadow:0 12px 35px #5443320d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1180px;margin:auto;padding:24px 22px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:27px;letter-spacing:2px}.brand-mark{width:38px;height:38px;border-radius:14px;background:linear-gradient(145deg,#e9c6d2,#d9d2ed);display:grid;place-items:center;font-size:20px}.top-right{display:flex;align-items:center;gap:10px}.date-pill,.soft-btn{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:10px 14px;color:var(--muted);font-size:13px}.avatar{width:38px;height:38px;border-radius:50%;background:var(--lav);display:grid;place-items:center;font-weight:700;color:#625a82}.hero{background:linear-gradient(115deg,#f5dfe1,#eee8f8 58%,#e4eee0);border-radius:27px;padding:27px 30px;display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:20px;overflow:hidden}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#887d84;font-weight:700}.hero h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,40px);font-weight:400;margin:8px 0}.hero p{margin:0;color:#716c70;font-size:14px}.pet{font-size:68px;filter:drop-shadow(0 8px 8px #77635a18);animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:20px}.maincol,.sidecol{display:grid;align-content:start;gap:18px}.card{background:var(--paper);border:1px solid #f0eae3;border-radius:22px;padding:20px;box-shadow:var(--shadow)}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.card h2{font-family:Georgia,serif;font-size:21px;font-weight:400;margin:0}.sub{font-size:12px;color:var(--muted)}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab{background:#f6f1ec;color:#89837d;padding:7px 11px;border-radius:30px;font-size:12px}.tab.active{background:#eadff2;color:#665b7e}.habit-list{display:grid;gap:9px}.habit{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:15px;transition:.2s}.habit.done{background:#f7faf5;border-color:#dce9d8}.habit-icon{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:19px;flex-shrink:0}.habit-info{flex:1;min-width:0}.habit-name{font-size:14px;font-weight:650}.habit-meta{font-size:11px;color:var(--muted);margin-top:3px}.check{width:27px;height:27px;border-radius:50%;border:1.5px solid #d8d0c8;background:white;color:white;font-size:15px}.done .check{background:#91aa8c;border-color:#91aa8c}.add-row{display:flex;gap:8px;margin-top:12px}.field{min-width:0;width:100%;border:1px solid var(--line);background:#fffdfa;border-radius:12px;padding:11px 12px;color:var(--ink);outline:none;font-size:13px}.field:focus{border-color:#c7b6db}.primary{background:#83769e;color:white;border-radius:12px;padding:11px 15px;font-size:13px;white-space:nowrap}.secondary{background:#f3edf6;color:#76678f;border-radius:11px;padding:9px 12px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#faf6f2;border-radius:15px;padding:13px}.stat strong{display:block;font-family:Georgia,serif;font-size:25px;font-weight:400}.stat span{font-size:11px;color:var(--muted)}.progress-track{height:9px;background:#f0ece7;border-radius:20px;overflow:hidden;margin:12px 0 6px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#dbaebd,#a99bc9);border-radius:20px;transition:width .3s}.chart{height:135px;display:flex;align-items:end;justify-content:space-around;gap:8px;padding:10px 4px 0;border-bottom:1px solid var(--line)}.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px}.bar{width:min(27px,70%);min-height:4px;border-radius:9px 9px 3px 3px;background:linear-gradient(#cbbde7,#e8cbd4);transition:height .3s}.bar-label{font-size:10px;color:var(--muted)}.journal textarea{height:105px;resize:vertical}.moods{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.mood{background:#f7f2ee;border:1px solid transparent;border-radius:12px;padding:8px 10px;font-size:19px}.mood.selected{border-color:#c9b8d9;background:#f0eaf7}.pet-box{display:flex;align-items:center;gap:14px;background:#f8f3f9;border-radius:16px;padding:14px}.pet-face{font-size:43px}.pet-box strong{font-size:14px}.pet-box p{font-size:11px;color:var(--muted);margin:4px 0 0}.coins{font-size:12px;color:#9a7b39;background:#fbf4dc;padding:7px 10px;border-radius:30px}.board{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.note{min-height:88px;border-radius:15px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;font-family:Georgia,serif;font-size:14px;position:relative}.note small{font-family:system-ui;font-size:10px;color:#777}.note:nth-child(4n+1){background:#f5e2e5}.note:nth-child(4n+2){background:#e9e4f5}.note:nth-child(4n+3){background:#e5eee1}.note:nth-child(4n){background:#f6edcf}.note button{position:absolute;right:7px;top:6px;background:transparent;color:#877f78}.tiny-add{display:flex;gap:7px;margin-top:10px}.tiny-add .field{padding:9px}.footer{text-align:center;color:#aaa197;font-size:11px;margin:28px 0 0}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#38352f;color:white;padding:12px 18px;border-radius:30px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}.modal{position:fixed;inset:0;background:#28241f66;display:none;place-items:center;padding:20px;z-index:10}.modal.open{display:grid}.modal-box{max-width:380px;width:100%;background:var(--paper);border-radius:22px;padding:24px;text-align:center}.modal-box h2{font-family:Georgia,serif;font-weight:400}.modal-box input{margin:10px 0}.small-link{background:none;color:#a18da8;font-size:11px;padding:5px}
+@media(max-width:780px){.app{padding:16px 13px 45px}.layout{grid-template-columns:1fr}.hero{padding:22px}.pet{font-size:54px}.card{padding:17px}.topbar{margin-bottom:16px}.date-pill{display:none}}
+@media(max-width:390px){.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:22px}.habit{padding:10px}.hero{padding:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✿</span> BLOOM</div>
+    <div class="top-right"><span class="date-pill" id="today"></span><button class="soft-btn" onclick="editName()">Edit profile</button><div class="avatar" id="avatar">B</div></div>
+  </header>
+  <section class="hero">
+    <div><div class="eyebrow">A little progress, every day</div><h1 id="greeting">Welcome to your bloomspace ✿</h1><p>Small steps count. Let's make today yours.</p></div>
+    <div class="pet" id="heroPet" aria-label="Your virtual pet">🐻</div>
+  </section>
+  <div class="layout">
+    <main class="maincol">
+      <section class="card">
+        <div class="card-head"><div><h2>Today's little goals</h2><div class="sub" id="goalSubtitle">Grow at your own pace.</div></div><span class="coins" id="coinCount">✦ 0 petals</span></div>
+        <div class="tabs" id="filters">
+          <button class="tab active" data-filter="all">All</button><button class="tab" data-filter="Study">Study</button><button class="tab" data-filter="Self-care">Self-care</button><button class="tab" data-filter="Growth">Growth</button>
+        </div>
+        <div class="habit-list" id="habitList" style="margin-top:13px"></div>
+        <div class="add-row"><input class="field" id="habitInput" placeholder="Add a tiny habit..." maxlength="48"><select class="field" id="habitCategory" style="max-width:125px"><option>Study</option><option>Self-care</option><option>Growth</option></select><button class="primary" onclick="addHabit()">Add +</button></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><div><h2>Your progress garden</h2><div class="sub">A week of showing up for yourself.</div></div><span class="sub">Last 7 days</span></div>
+        <div class="stats"><div class="stat"><strong id="doneToday">0/0</strong><span>Today's goals</span></div><div class="stat"><strong id="streak">0</strong><span>Day streak 🔥</span></div><div class="stat"><strong id="totalDone">0</strong><span>Goals completed</span></div></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="sub" id="progressText">Every small step helps you grow.</div>
+        <div class="chart" id="chart"></div>
+      </section>
+      <section class="card journal">
+        <div class="card-head"><div><h2>Dear diary...</h2><div class="sub">A small space to check in with yourself.</div></div><span class="sub" id="journalDate"></span></div>
+        <div class="sub">How are you feeling today?</div>
+        <div class="moods" id="moods"><button class="mood" data-mood="😊">😊</button><button class="mood" data-mood="😌">😌</button><button class="mood" data-mood="🥹">🥹</button><button class="mood" data-mood="😴">😴</button><button class="mood" data-mood="😵‍💫">😵‍💫</button><button class="mood" data-mood="🌧️">🌧️</button></div>
+        <textarea class="field" id="journalText" placeholder="What is on your mind? What went well today?"></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px"><span class="sub">Your entry stays on this device.</span><button class="secondary" onclick="saveJournal()">Save entry</button></div>
+      </section>
+    </main>
+    <aside class="sidecol">
+      <section class="card">
+        <div class="card-head"><h2>Your little companion</h2><span class="sub">Level <b id="level">1</b></span></div>
+        <div class="pet-box"><div class="pet-face" id="petFace">🐻</div><div><strong id="petName">Mochi</strong><p id="petMessage">I'm happy you're here. Let's grow together!</p></div></div>
+        <div style="display:flex;justify-content:space-between;margin-top:13px"><span class="sub">Pet happiness</span><span class="sub" id="happiness">0%</span></div><div class="progress-track"><div class="progress-fill" id="petProgress"></div></div>
+        <div class="sub">Complete habits to earn petals and help your companion level up.</div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>Moodboard ✧</h2><span class="sub">Your little vision space</span></div>
+        <div class="board" id="board">
+          <div class="note">becoming, not rushing <small>♡ a gentle reminder</small></div><div class="note">one page at a time <small>✎ keep learning</small></div><div class="note">make room for joy <small>☀ little moments</small></div><div class="note">dream it. build it. <small>✿ future me</small></div>
+        </div>
+        <div class="tiny-add"><input class="field" id="boardInput" placeholder="Add a thought..." maxlength="65"><button class="secondary" onclick="addNote()">＋</button></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>Little celebration</h2><span class="sub">You deserve it</span></div>
+        <p class="sub" style="line-height:1.6">Finished something? Celebrate the effort, not just the outcome.</p>
+        <button class="primary" style="width:100%;background:#bd8d9d" onclick="celebrate()">🎉 Celebrate a win</button>
+      </section>
+    </aside>
+  </div>
+  <div class="footer">Made with a little love & lots of hope · BLOOM ✿</div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="nameModal"><div class="modal-box"><div style="font-size:35px">🌷</div><h2>What should we call you?</h2><p class="sub">Your bloomspace, your name.</p><input class="field" id="nameInput" placeholder="Enter your name" maxlength="24"><button class="primary" style="width:100%" onclick="saveName()">Let's bloom ✿</button></div></div>
+<script>
+const KEY='bloomspace_v1';
+const defaults=[
+ {id:1,name:'Study for 25 minutes',cat:'Study',icon:'📚'},
+ {id:2,name:'Read a few pages',cat:'Growth',icon:'📖'},
+ {id:3,name:'Drink enough water',cat:'Self-care',icon:'💧'},
+ {id:4,name:'Learn or research something',cat:'Growth',icon:'🔎'},
+ {id:5,name:'Take a little screen break',cat:'Self-care',icon:'🌿'}
+];
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{name:'',habits:defaults,logs:{},coins:0,journal:{},notes:[],moods:{}}}catch(e){return {name:'',habits:defaults,logs:{},coins:0,journal:{},notes:[],moods:{}}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
+function dateKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function iconFor(cat){return cat==='Study'?'📚':cat==='Self-care'?'🌷':'✨'}
+function todayLog(){return state.logs[dateKey()]||(state.logs[dateKey()]=[])}
+let filter='all';
+function render(){
+ const now=new Date(),key=dateKey(),log=todayLog();
+ document.getElementById('today').textContent=now.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+ document.getElementById('journalDate').textContent=now.toLocaleDateString(undefined,{day:'numeric',month:'short'});
+ document.getElementById('greeting').textContent=state.name?`Hello, ${state.name} ✿`:'Welcome to your bloomspace ✿';
+ document.getElementById('avatar').textContent=(state.name||'B').charAt(0).toUpperCase();
+ document.getElementById('coinCount').textContent=`✦ ${state.coins||0} petals`;
+ document.getElementById('habitList').innerHTML=state.habits.filter(h=>filter==='all'||h.cat===filter).map(h=>{let done=log.includes(h.id);return `<div class="habit ${done?'done':''}"><div class="habit-icon" style="background:${h.cat==='Study'?'#eee9f8':h.cat==='Self-care'?'#f8e9e9':'#eaf0e5'}">${h.icon||iconFor(h.cat)}</div><div class="habit-info"><div class="habit-name">${escapeHTML(h.name)}</div><div class="habit-meta">${escapeHTML(h.cat)} · ${done?'Completed today':'A small step for today'}</div></div><button class="check" aria-label="Mark ${escapeHTML(h.name)} complete" onclick="toggleHabit(${h.id})">${done?'✓':''}</button></div>`}).join('')||'<div class="sub" style="padding:18px;text-align:center">No habits in this category yet.</div>';
+ let completed=state.habits.filter(h=>log.includes(h.id)).length,total=state.habits.length,pct=total?Math.round(completed/total*100):0;
+ document.getElementById('doneToday').textContent=`${completed}/${total}`;document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressText').textContent=pct===100?'You showed up for every goal today. Amazing!':`${pct}% of today's goals complete. Keep going gently.`;
+ let totalDone=Object.values(state.logs).reduce((n,a)=>n+a.length,0);document.getElementById('totalDone').textContent=totalDone;
+ let streak=0;for(let i=0;i<365;i++){let d=new Date();d.setDate(d.getDate()-i);let l=state.logs[dateKey(d)]||[];if(l.length){streak++}else if(i>0)break;}document.getElementById('streak').textContent=streak;
+ let labels=[],vals=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=dateKey(d);labels.push(d.toLocaleDateString(undefined,{weekday:'short'}));vals.push((state.logs[k]||[]).length)}
+ let max=Math.max(1,...vals);document.getElementById('chart').innerHTML=vals.map((v,i)=>`<div class="bar-wrap"><div class="bar" title="${v} completed" style="height:${Math.max(4,v/max*100)}%"></div><span class="bar-label">${labels[i]}</span></div>`).join('');
+ let level=1+Math.floor((state.coins||0)/50),happy=Math.min(100,Math.round((state.coins||0)%50/50*100));document.getElementById('level').textContent=level;document.getElementById('happiness').textContent=happy+'%';document.getElementById('petProgress').style.width=happy+'%';
+ document.getElementById('petMessage').textContent=totalDone>0?'Look at you growing! I am proud of you.':'I'm happy you're here. Let’s grow together!';
+ document.getElementById('journalText').value=state.journal[key]||'';
+ document.querySelectorAll('.mood').forEach(b=>b.classList.toggle('selected',state.moods[key]===b.dataset.mood));
+ document.getElementById('board').innerHTML=(state.notes.length?state.notes:[]).map((n,i)=>`<div class="note">${escapeHTML(n)}<small>✿ your thought</small><button aria-label="Delete note" onclick="deleteNote(${i})">×</button></div>`).join('')+(state.notes.length?'':'<div class="note">becoming, not rushing<small>♡ a gentle reminder</small></div><div class="note">one page at a time<small>✎ keep learning</small></div><div class="note">make room for joy<small>☀ little moments</small></div><div class="note">dream it. build it.<small>✿ future me</small></div>');
+ persist();
+}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function toggleHabit(id){let l=todayLog(),i=l.indexOf(id);if(i>=0){l.splice(i,1);state.coins=Math.max(0,(state.coins||0)-5);toast('Habit unchecked. No pressure — try again anytime.')}else{l.push(id);state.coins=(state.coins||0)+5;toast('A little win! +5 petals ✨');if(l.length===state.habits.length)setTimeout(()=>celebrate(true),350)}render()}
+function addHabit(){let input=document.getElementById('habitInput'),name=input.value.trim();if(!name){toast('Write a tiny habit first 🌱');return}let cat=document.getElementById('habitCategory').value;state.habits.push({id:Date.now(),name,cat,icon:iconFor(cat)});input.value='';render();toast('Your new habit has been planted!')}
+function saveJournal(){let k=dateKey();state.journal[k]=document.getElementById('journalText').value;let selected=document.querySelector('.mood.selected');if(selected)state.moods[k]=selected.dataset.mood;persist();toast('Your little entry is saved ♡')}
+function addNote(){let el=document.getElementById('boardInput'),v=el.value.trim();if(!v)return;state.notes.push(v);el.value='';render();toast('Added to your moodboard ✿')}
+function deleteNote(i){state.notes.splice(i,1);render()}
+function celebrate(auto=false){toast(auto?'ALL GOALS DONE! You did it! 🎉':'Every win deserves a little party! 🎉');document.getElementById('heroPet').textContent=['🐻','🐰','🐱','🦊','🐸'][Math.floor(Math.random()*5)];setTimeout(()=>document.getElementById('heroPet').textContent='🐻',3500)}
+function editName(){document.getElementById('nameInput').value=state.name||'';document.getElementById('nameModal').classList.add('open');document.getElementById('nameInput').focus()}
+function saveName(){let n=document.getElementById('nameInput').value.trim();if(!n){toast('Add a name to continue 🌷');return}state.name=n;document.getElementById('nameModal').classList.remove('open');render()}
+document.getElementById('filters').addEventListener('click',e=>{let b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===b));render()});
+document.getElementById('moods').addEventListener('click',e=>{let b=e.target.closest('[data-mood]');if(!b)return;document.querySelectorAll('.mood').forEach(x=>x.classList.toggle('selected',x===b));state.moods[dateKey()]=b.dataset.mood;persist()});
+document.getElementById('habitInput').addEventListener('keydown',e=>{if(e.key==='Enter')addHabit()});document.getElementById('boardInput').addEventListener('keydown',e=>{if(e.key==='Enter')addNote()});
+document.getElementById('nameModal').addEventListener('click',e=>{if(e.target.id==='nameModal')e.currentTarget.classList.remove('open')});
+render();if(!state.name)setTimeout(editName,300);
+</script>
+</body>
+</html>
